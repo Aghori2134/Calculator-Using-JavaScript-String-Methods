@@ -46,11 +46,11 @@
 
         <input type="text" id="display"
             class="w-full h-20 bg-rose-200 text-black text-right text-3xl px-4 rounded-xl mb-5 outline-none"
-            placeholder="0">
+            placeholder="0" readonly>
 
         <div class="grid grid-cols-4 gap-3">
 
-            <button onclick="clear()" class="btn bg-red-400">AC</button>
+            <button onclick="clearDisplay()" class="btn bg-red-400">AC</button>
             <button onclick="removeLast()" class="btn bg-rose-800">DEL</button>
             <button onclick="Value('/')" class="btn bg-red-400">/</button>
 			<button onclick="Value('*')" class="btn bg-red-400">×</button>
@@ -83,7 +83,7 @@
 				document.getElementById("display").value +=a;
 			}
 			
-			function clear() {
+			function clearDisplay() {
 				document.getElementById("display").value = "";
 			}
 			
@@ -93,44 +93,95 @@
 			}
 			
 			
-		function calculate() {
 		
-			let a = document.getElementById("display").value;
-			let b = "";
-			let c = "";
-			let d = "";
-		
-			for (let i = 0; i < a.length; i++) {
-		
-				if (a.charAt(i) == "+" || a.charAt(i) == "-" || a.charAt(i) == "*" || a.charAt(i) == "/") {
-		
-					b = a.charAt(i);
-					c = a.substring(0, i);
-					d = a.substring(i + 1);
-		
+				function calculate() {
+				
+					let a = document.getElementById("display").value;
+				
+				
+					for (let i = 0; i < a.length; i++) {
+				
+						if (a.charAt(i) == "*" || a.charAt(i) == "/") {
+				
+							let b = a.charAt(i);
+							let c = "";
+							let d = "";
+							let flag = 0;
+				
+							for (let j = i - 1; j >= 0; j--) {
+				
+								if (a.charAt(j) == "+" || a.charAt(j) == "-" || a.charAt(j) == "*" || a.charAt(j) == "/") {
+									flag = 1;
+								}
+				
+								if (flag == 0) {
+									c = a.charAt(j) + c;
+								}
+							}
+				
+							flag = 0;
+				
+							for (let j = i + 1; j < a.length; j++) {
+				
+								if (a.charAt(j) == "+" || a.charAt(j) == "-" || a.charAt(j) == "*" || a.charAt(j) == "/") {
+									flag = 1;
+								}
+				
+								if (flag == 0) {
+									d += a.charAt(j);
+								}
+							}
+				
+							let result;
+				
+							if (b == "*") {
+								result = Number(c) * Number(d);
+							}
+				
+							else {
+								result = Number(c) / Number(d);
+							}
+				
+							let start = a.substring(0, i - c.length);
+							let end = a.substring(i + d.length + 1);
+				
+							a = start + result + end;
+				
+							i = -1;
+						}
+					}
+				
+				
+					let result = "";
+					let num = "";
+					let operator = "+";
+				
+					for (let i = 0; i <= a.length; i++) {
+				
+						if (a.charAt(i) == "+" || a.charAt(i) == "-" || i == a.length) {
+				
+							if (operator == "+") {
+								result = Number(result) + Number(num);
+							}
+				
+							else if (operator == "-") {
+								result = Number(result) - Number(num);
+							}
+				
+							operator = a.charAt(i);
+							num = "";
+				
+						}
+				
+						else {
+							num += a.charAt(i);
+						}
+					}
+				
+					document.getElementById("display").value = result;
 				}
-			}
-		
-			if (b == "+") {
-				document.getElementById("display").value = Number(c) + Number(d);
-			}
-		
-			else if (b == "-") {
-				document.getElementById("display").value = Number(c) - Number(d);
-			}
-		
-			else if (b == "*") {
-				document.getElementById("display").value = Number(c) * Number(d);
-			}
-		
-			else if (b == "/") {
-					document.getElementById("display").value = Number(c) / Number(d);
-			}
-		}
 
 
-		
-		
     </script>
 
 </body>
