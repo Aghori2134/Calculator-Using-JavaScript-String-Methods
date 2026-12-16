@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Basic Calculator</title>
     <script src="https://cdn.tailwindcss.com"></script>
-	
+
     <style>
-		body{
-			background-image:url('images/img.jpg');
-			background-repeat:no-repeat;
-			background-size:100% 100%;
-		}
+        body {
+            background-image: url('images/img.jpg');
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+        }
+
         .btn {
             background-color: #334155;
             color: black;
@@ -26,16 +27,19 @@
             filter: brightness(1.3);
             transform: scale(1.04);
         }
-		@media screen and (max-width: 768px) {
-		body {
-			justify-content:center;
-			}
-			.boxx{
-				margin-left:0%;
-			}
-		}
+
+        @media screen and (max-width: 768px) {
+            body {
+                justify-content: center;
+            }
+
+            .boxx {
+                margin-left: 0%;
+            }
+        }
     </style>
 </head>
+
 <body class="min-h-screen bg-slate-950 flex items-center ml-[10%] p-4">
 
     <div class="w-full max-w-sm bg-rose-300 p-6 rounded-3xl shadow-2xl boxx">
@@ -50,137 +54,143 @@
 
         <div class="grid grid-cols-4 gap-3">
 
-            <button onclick="clearDisplay()" class="btn bg-red-400">AC</button>
-            <button onclick="removeLast()" class="btn bg-rose-800">DEL</button>
-            <button onclick="Value('/')" class="btn bg-red-400">/</button>
-			<button onclick="Value('*')" class="btn bg-red-400">×</button>
-
-            <button onclick="Value('7')" class="btn bg-rose-100">7</button>
-            <button onclick="Value('8')" class="btn bg-rose-100">8</button>
-            <button onclick="Value('9')" class="btn bg-rose-100">9</button>
-			<button onclick="Value('-')" class="btn bg-red-400">−</button>
-            
-
-            <button onclick="Value('4')" class="btn bg-rose-100">4</button>
-            <button onclick="Value('5')" class="btn bg-rose-100">5</button>
-            <button onclick="Value('6')" class="btn bg-rose-100">6</button>
-            <button onclick="Value('+')" class="btn bg-red-400">+</button>
-
-            <button onclick="Value('1')" class="btn bg-rose-100">1</button>
-            <button onclick="Value('2')" class="btn bg-rose-100">2</button>
-            <button onclick="Value('3')" class="btn bg-rose-100">3</button>
-			<button onclick="calculate()" class="btn bg-purple-600">=</button>
-
-            <button onclick="Value('0')" class="btn col-span-2 bg-rose-100">0</button>
-            <button onclick="Value('.')" class="btn col-span-2 bg-rose-100">.</button>
+            <button onclick="calculator('AC')" class="btn bg-red-400">AC</button>
+            <button onclick="calculator('DEL')" class="btn bg-rose-800">DEL</button>
+            <button onclick="calculator('/')" class="btn bg-red-400">/</button>
+            <button onclick="calculator('*')" class="btn bg-red-400">×</button>
+									  
+            <button onclick="calculator('7')" class="btn bg-rose-100">7</button>
+            <button onclick="calculator('8')" class="btn bg-rose-100">8</button>
+            <button onclick="calculator('9')" class="btn bg-rose-100">9</button>
+            <button onclick="calculator('-')" class="btn bg-red-400">−</button>
+									  
+            <button onclick="calculator('4')" class="btn bg-rose-100">4</button>
+            <button onclick="calculator('5')" class="btn bg-rose-100">5</button>
+            <button onclick="calculator('6')" class="btn bg-rose-100">6</button>
+            <button onclick="calculator('+')" class="btn bg-red-400">+</button>
+									  
+            <button onclick="calculator('1')" class="btn bg-rose-100">1</button>
+            <button onclick="calculator('2')" class="btn bg-rose-100">2</button>
+            <button onclick="calculator('3')" class="btn bg-rose-100">3</button>
+            <button onclick="calculator('=')" class="btn bg-purple-600">=</button>
+									  
+            <button onclick="calculator('0')" class="btn col-span-2 bg-rose-100">0</button>
+            <button onclick="calculator('.')" class="btn col-span-2 bg-rose-100">.</button>
 
         </div>
-
     </div>
-    <script>
-		
-			function Value(a) {
-				document.getElementById("display").value +=a;
-			}
-			
-			function clearDisplay() {
-				document.getElementById("display").value = "";
-			}
-			
-			function removeLast() {
-				let a = document.getElementById("display").value;
-				document.getElementById("display").value = a.slice(0, -1);
-			}
-			
-			
-		
-				function calculate() {
-				
-					let a = document.getElementById("display").value;
-				
-				
-					for (let i = 0; i < a.length; i++) {
-				
-						if (a.charAt(i) == "*" || a.charAt(i) == "/") {
-				
-							let b = a.charAt(i);
-							let c = "";
-							let d = "";
-							let flag = 0;
-				
-							for (let j = i - 1; j >= 0; j--) {
-				
-								if (a.charAt(j) == "+" || a.charAt(j) == "-" || a.charAt(j) == "*" || a.charAt(j) == "/") {
-									flag = 1;
-								}
-				
-								if (flag == 0) {
-									c = a.charAt(j) + c;
-								}
-							}
-				
-							flag = 0;
-				
-							for (let j = i + 1; j < a.length; j++) {
-				
-								if (a.charAt(j) == "+" || a.charAt(j) == "-" || a.charAt(j) == "*" || a.charAt(j) == "/") {
-									flag = 1;
-								}
-				
-								if (flag == 0) {
-									d += a.charAt(j);
-								}
-							}
-				
-							let result;
-				
-							if (b == "*") {
-								result = Number(c) * Number(d);
-							}
-				
-							else {
-								result = Number(c) / Number(d);
-							}
-				
-							let start = a.substring(0, i - c.length);
-							let end = a.substring(i + d.length + 1);
-				
-							a = start + result + end;
-				
-							i = -1;
-						}
-					}
-				
-				
-					let result = "";
-					let num = "";
-					let operator = "+";
-				
-					for (let i = 0; i <= a.length; i++) {
-				
-						if (a.charAt(i) == "+" || a.charAt(i) == "-" || i == a.length) {
-				
-							if (operator == "+") {
-								result = Number(result) + Number(num);
-							}
-				
-							else if (operator == "-") {
-								result = Number(result) - Number(num);
-							}
-				
-							operator = a.charAt(i);
-							num = "";
-				
-						}
-				
-						else {
-							num += a.charAt(i);
-						}
-					}
-				
-					document.getElementById("display").value = result;
-				}
 
+    <script>
+
+        function calculator(a) {
+
+            let display = document.getElementById("display");
+
+            if (a == "AC") {
+
+                display.value = "";
+
+            }
+
+            else if (a == "DEL") {
+
+                display.value = display.value.slice(0, -1);
+
+            }
+
+            else if (a == "=") {
+
+                let a = display.value;
+
+                for (let i = 0; i < a.length; i++) {
+
+                    if (a.charAt(i) == "*" || a.charAt(i) == "/") {
+
+                        let b = a.charAt(i);
+                        let c = "";
+                        let d = "";
+                        let e = 0;
+
+                        for (let j = i - 1; j >= 0; j--) {
+
+                            if (a.charAt(j) == "+" || a.charAt(j) == "-" || a.charAt(j) == "*" || a.charAt(j) == "/") {
+                                e = 1;
+                            }
+
+                            if (e == 0) {
+								c = a.charAt(j) + c;
+							}
+                        }
+
+                        e = 0;
+
+                        for (let j = i + 1; j < a.length; j++) {
+
+                            if (a.charAt(j) == "+" || a.charAt(j) == "-" || a.charAt(j) == "*" || a.charAt(j) == "/") {
+                                e = 1;
+                            }
+
+                            if (e == 0) {
+                                d += a.charAt(j);
+                            }
+                        }
+
+                        let result;
+
+                        if (b == "*") {
+                            result = Number(c) * Number(d);
+                        }
+
+                        else {
+                            result = Number(c) / Number(d);
+                        }
+
+                        let start = a.substring(0, i - c.length);
+                        let end = a.substring(i + d.length + 1);
+
+                        a = start + result + end;
+
+                        i = -1;
+                    }
+                }
+
+                let result = "";
+                let num = "";
+                let operator = "+";
+
+                for (let i = 0; i <= a.length; i++) {
+
+                    if (a.charAt(i) == "+" || a.charAt(i) == "-" || i == a.length) {
+
+                        if (operator == "+") {
+                            result = Number(result) + Number(num);
+                        }
+
+                        else if (operator == "-") {
+                            result = Number(result) - Number(num);
+                        }
+
+                        operator = a.charAt(i);
+                        num = "";
+
+                    }
+
+                    else {
+                        num += a.charAt(i);
+                    }
+                }
+
+                display.value = result;
+
+            }
+
+            else {
+
+                display.value += a;
+
+            }
+
+        }
 
     </script>
 
